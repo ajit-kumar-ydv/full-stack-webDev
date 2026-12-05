@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <h2>Start should change the Background color every second</h2>
+  <button id="start">Start</button>
+  <button id="stop">Stop</button>
+  <script>
+    const randomColor = function () {
+      const hexCodes = "0123456789abcdef";
+      let hex = '#';
+      for (let i = 0; i < 6; i++) {
+        const randomNumber = Math.floor(Math.random() * 16 + 1);
+        hex += hexCodes[randomNumber];
+      }
+      return hex;
+    }
+    let intervalId;
+    const startChanging = () => {
+      if (intervalId == null) {
+        intervalId = setInterval(() => {
+          document.querySelector("body").style.backgroundColor = `${randomColor()}`
+        }, 500)
+      }
+    }
+    const stopChanging = () => {
+      clearInterval(intervalId)
+      intervalId = null;
+    }
+    document.querySelector("#start").addEventListener("click", startChanging)
+    document.querySelector("#stop").addEventListener("click", stopChanging)
+  </script>
+
+</body>
+
+</html>
