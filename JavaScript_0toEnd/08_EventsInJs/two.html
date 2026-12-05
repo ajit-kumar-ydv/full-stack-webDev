@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Chai aur code</h1>
+  <button id="stop">Stop</button>
+  <script>
+    const sayAjit= function(){
+      console.log("Ajit kumar")
+    }
+    const changeText = function(){
+      document.querySelector("h1").innerText="Best Js Series."
+    }
+    setTimeout(sayAjit,2000);
+    const changeMe = setTimeout(changeText,2000)
+    
+    document.querySelector("#stop").addEventListener("click",(e)=>{
+       clearTimeout(changeMe)
+    })
+
+
+    
+  </script>
+</body>
+</html>
