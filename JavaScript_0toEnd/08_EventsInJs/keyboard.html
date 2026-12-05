@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    table,tr,th,td{
+      border: 2px solid aliceblue;
+      padding: 3px 5px;
+      border-collapse: collapse;
+      color: aliceblue;
+      font-size: x-large;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+    }
+    #container{
+      height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #tableContainer{
+      padding: 30px 50px;
+      background-color: green;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="container">
+    <div class="ok">
+
+      <h2>Type any key to see magic:</h2>
+
+    </div>
+  </div>
+  <script>
+    const tableBox = document.querySelector(".ok")
+    window.addEventListener('keydown', (e) => {
+      tableBox.setAttribute("id","tableContainer")
+      tableBox.innerHTML = `
+        <table>
+        <tr>
+          <th>Key</th>
+          <th>Keycode</th>
+          <th>Code</th>
+        </tr>
+        <tr>
+          <td>${e.key === ' ' ? "Space" : e.key}</td>
+          <td>${e.keyCode}</td>
+          <td>${e.code}</td>
+        </tr>
+      </table>
+      
+      `
+    })
+  </script>
+
+</body>
+
+</html>
