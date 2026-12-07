@@ -9,7 +9,9 @@ const App = () => {
     setCounter(counter+1)
   }
   const decreseCounter = () => {
-    setCounter(counter-1)
+    if (counter > 0) {
+      setCounter(counter-1)
+    }  
   }
   return (
     <>
