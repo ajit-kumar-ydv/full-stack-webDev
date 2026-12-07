@@ -6,7 +6,11 @@ const App = () => {
 
   const addValue = () => {
     //console.log(counter);
-    setCounter(counter+1)
+    setCounter(prevCounter=>prevCounter+1)
+    setCounter(prevCounter=>prevCounter+1)
+    setCounter(prevCounter=>prevCounter+1)
+    setCounter(prevCounter=>prevCounter+1)
+    setCounter(prevCounter=>prevCounter+1)
   }
   const decreseCounter = () => {
     if (counter > 0) {
