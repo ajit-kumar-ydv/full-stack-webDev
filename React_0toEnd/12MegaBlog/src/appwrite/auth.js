@@ -1,8 +1,8 @@
 import conf from "../conf/conf";
 
-import { Client, Account, ID } from "appwrite"
+import { Client, Account, ID } from "appwrite";
 
-export class AuthService{
+export class AuthService {
   client = new Client();
   account;
 
@@ -10,37 +10,33 @@ export class AuthService{
     this.client
       .setEndpoint(conf.appwriteUrl)
       .setProject(conf.appwriteProjectId);
-    
+
     this.account = new Account(this.client);
   }
   async createAccount({ email, password, name }) {
     try {
-      const userAccount=await this.account.create(
-        {
-          userId: ID.unique(),
-          email: email,
-          password: password,
-          name: name
-        }
-      );
+      const userAccount = await this.account.create({
+        userId: ID.unique(),
+        email: email,
+        password: password,
+        name: name,
+      });
       if (userAccount) {
-        return this.login(email,password)
+        return this.login({ email, password });
       } else {
         return userAccount;
-      } 
+      }
     } catch (error) {
       throw error;
-    }    
+    }
   }
 
   async login({ email, password }) {
     try {
-      return await this.account.createEmailPasswordSession(
-        {
-          email: email,
-          password: password
-        }
-      )  
+      return await this.account.createEmailPasswordSession({
+        email: email,
+        password: password,
+      });
     } catch (error) {
       throw error;
     }
@@ -49,33 +45,27 @@ export class AuthService{
   async getCurrentUser() {
     try {
       return await this.account.get();
-      
     } catch (error) {
-      throw error
+      if (error.code === 401) {
+        return null;
+      }
+      throw error;
     }
-    return null;
-    
   }
 
   async logout() {
     try {
-      await this.account.deleteSessions()
+      await this.account.deleteSessions();
     } catch (error) {
-      throw error
+      throw error;
     }
   }
-
 }
 
 const authService = new AuthService();
 
-export default authService
+export default authService;
 
 // object bna kr export krdia
 // class ko bhi direct export kr sakte the
-// use ke time object bnana padta 
-
-
-
-
-
+// use ke time object bnana padta

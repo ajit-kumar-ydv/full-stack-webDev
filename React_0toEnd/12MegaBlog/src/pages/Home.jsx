@@ -1,4 +1,4 @@
-import React from 'react'
+import React,{useState,useEffect} from 'react'
 import appwriteService from "../appwrite/config"
 import {Container, PostCard} from '../components'
 
@@ -6,7 +6,7 @@ const Home = () => {
   const [posts, setPosts] = useState([])
 
   useEffect(() => {
-    appwriteService.getPost().then((posts) => {
+    appwriteService.getPosts().then((posts) => {
       if (posts) {
         setPosts(posts.documents)
       }
@@ -34,8 +34,8 @@ const Home = () => {
       <Container>
         <div className='flex flex-wrap'>
           {posts.map((post) => (
-            <div>
-              <PostCard {...post}/>
+            <div key={post.$id}>
+              <PostCard post={post}/>
             </div>
           ))}
         </div>

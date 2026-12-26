@@ -2,12 +2,41 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image" href="CGR.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>12megablog</title>
+    <title>CGR | Blogs</title>
+    <script src="https://cdn.tiny.cloud/1/vle0raozsualnb5m13uhg0i5zu61tm09j7rxtwhew0dfoceq/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
+
   </head>
   <body class="bg-gray-400">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <!--
+    <script>
+  tinymce.init({
+    selector: 'textarea',
+    plugins: [
+      // Core editing features
+      'anchor', 'autolink', 'charmap', 'codesample', 'emoticons', 'link', 'lists', 'media', 'searchreplace', 'table', 'visualblocks', 'wordcount',
+      // Premium features
+      'checklist', 'mediaembed', 'casechange', 'formatpainter', 'pageembed', 'a11ychecker', 'tinymcespellchecker', 'permanentpen', 'powerpaste', 'advtable', 'advcode', 'advtemplate', 'tinymceai', 'uploadcare', 'mentions', 'tinycomments', 'tableofcontents', 'footnotes', 'mergetags', 'autocorrect', 'typography', 'inlinecss', 'markdown','importword', 'exportword', 'exportpdf'
+    ],
+    toolbar: 'undo redo | tinymceai-chat tinymceai-quickactions tinymceai-review | blocks fontfamily fontsize | bold italic underline strikethrough | link media table mergetags | addcomment showcomments | spellcheckdialog a11ycheck typography uploadcare | align lineheight | checklist numlist bullist indent outdent | emoticons charmap | removeformat',
+    tinycomments_mode: 'embedded',
+    tinycomments_author: 'Author name',
+    mergetags_list: [
+      { value: 'First.Name', title: 'First Name' },
+      { value: 'Email', title: 'Email' },
+    ], tinymceai_token_provider: async () => {
+      await fetch(`https://demo.api.tiny.cloud/1/vle0raozsualnb5m13uhg0i5zu61tm09j7rxtwhew0dfoceq/auth/random`, { method: "POST", credentials: "include" });
+      return { token: await fetch(`https://demo.api.tiny.cloud/1/vle0raozsualnb5m13uhg0i5zu61tm09j7rxtwhew0dfoceq/jwt/tinymceai`, { credentials: "include" }).then(r => r.text()) };
+    },
+    uploadcare_public_key: '9e551e25b19228c05c97',
+  });
+</script>
+<textarea>
+  Welcome to TinyMCE!
+</textarea>-->
   </body>
+
 </html>
