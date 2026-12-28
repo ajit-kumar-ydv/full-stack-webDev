@@ -26,12 +26,15 @@ const server = http.createServer((req, res) => {
   //res.setHeader("Content-type", "application/json");
   //res.end(JSON.stringify({name:"Ajit",age:24}))
 
-  let url = req.url;
+  let {url,method} = req;
   if (url === "/") {
     res.end("<h1>Welcome to store</h1>");
-  } else if (url === "/products") {
+  } else if (url === "/shoes" && method==="GET") {
     res.setHeader("content-type","application/json")
     res.end(JSON.stringify(shoes));
+  } else if (url === "/shoes" && method === "POST") {
+      res.setHeader("content-type","application/json")
+    res.end("shoes added")
   } else {
     res.end("not found")
   }
